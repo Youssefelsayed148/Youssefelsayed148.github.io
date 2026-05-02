@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diccionario — Español · العربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EC;
+  --card: #FFFFFF;
+  --ink: #18160F;
+  --muted: #7C7567;
+  --border: #DDD8CF;
+  --shadow: 0 2px 12px rgba(24,22,15,0.06);
+  --shadow-hover: 0 10px 36px rgba(24,22,15,0.14);
+
+  /* Category colors */
+  --medicina: #C0392B;
+  --medicina-light: #FDF0EF;
+  --arte: #7D5A2E;
+  --arte-light: #FDF6EC;
+  --deportes: #1A6B3C;
+  --deportes-light: #EEF7F2;
+  --politica: #1E3A5F;
+  --politica-light: #EDF2F9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Crimson Pro', Georgia, serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.logo-es {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.logo-dot { color: #888; font-size: 0.9rem; margin: 0 2px; }
+
+.logo-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #C8C0B4;
+  direction: rtl;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pua-badge {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  border: 1px solid #444;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 3.5rem 2rem 2.8rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #444, transparent);
+}
+
+.hero-eyebrow {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 0.4rem;
+}
+
+.hero-ar-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #6A6256;
+  direction: rtl;
+  margin-bottom: 2rem;
+}
+
+/* ── SEARCH ── */
+.search-wrap {
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 0.9rem 1.2rem 0.9rem 3rem;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  transition: box-shadow 0.2s;
+}
+
+.search-wrap input:focus {
+  box-shadow: 0 4px 28px rgba(255,255,255,0.15);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #AAA;
+  pointer-events: none;
+}
+
+.search-wrap input::placeholder { color: #B0A898; font-style: italic; }
+
+/* ── CATEGORY TABS ── */
+.cat-tabs {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: sticky;
+  top: 60px;
+  z-index: 150;
+}
+
+.cat-tabs::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  flex-shrink: 0;
+  padding: 0.9rem 1.6rem;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.cat-tab:hover { color: var(--ink); }
+.cat-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+.cat-tab[data-cat="medicina"].active  { border-bottom-color: var(--medicina); color: var(--medicina); }
+.cat-tab[data-cat="arte"].active      { border-bottom-color: var(--arte);     color: var(--arte); }
+.cat-tab[data-cat="deportes"].active  { border-bottom-color: var(--deportes); color: var(--deportes); }
+.cat-tab[data-cat="politica"].active  { border-bottom-color: var(--politica); color: var(--politica); }
+
+.tab-emoji { font-size: 1rem; }
+.tab-count {
+  background: #EEE;
+  color: #888;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+/* ── ALPHA NAV ── */
+.alpha-nav {
+  background: #FAFAF7;
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  position: sticky;
+  top: 105px;
+  z-index: 140;
+}
+
+.alpha-btn {
+  width: 30px; height: 30px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #C0BAB0;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.alpha-btn.active-letter {
+  border-color: var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.alpha-btn.active-letter:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ── STATS ── */
+.stats-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-item {
+  padding: 0.9rem 2rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.stat-l {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* ── SECTION ── */
+.letter-section { margin-bottom: 0.5rem; scroll-margin-top: 180px; }
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.8rem 0 0.9rem;
+}
+
+.letter-badge {
+  width: 46px; height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.letter-badge.medicina  { background: var(--medicina); }
+.letter-badge.arte      { background: var(--arte); }
+.letter-badge.deportes  { background: var(--deportes); }
+.letter-badge.politica  { background: var(--politica); }
+
+.letter-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.letter-word-count {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── WORD GRID ── */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.85rem;
+}
+
+/* ── WORD CARD ── */
+.word-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow);
+  position: relative;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.35s forwards;
+}
+
+.word-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-icon-wrap {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  position: relative;
+}
+
+.card-icon-wrap.medicina  { background: var(--medicina-light); }
+.card-icon-wrap.arte      { background: var(--arte-light); }
+.card-icon-wrap.deportes  { background: var(--deportes-light); }
+.card-icon-wrap.politica  { background: var(--politica-light); }
+
+.card-cat-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+.card-cat-dot.medicina  { background: var(--medicina); }
+.card-cat-dot.arte      { background: var(--arte); }
+.card-cat-dot.deportes  { background: var(--deportes); }
+.card-cat-dot.politica  { background: var(--politica); }
+
+.card-body {
+  padding: 0.85rem 1rem 0.9rem;
+}
+
+.card-es {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 0.55rem;
+}
+
+.card-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  direction: rtl;
+  text-align: right;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+/* ── NO RESULTS ── */
+.no-results {
+  text-align: center;
+  padding: 5rem 2rem;
+  display: none;
+}
+
+.no-results-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.no-results p {
+  font-family: 'Tajawal', sans-serif;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: #4A4640;
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+footer strong { color: #7A7268; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .alpha-nav { top: 95px; }
+  .word-grid { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .card-icon-wrap { height: 85px; font-size: 2.4rem; }
+  .card-es { font-size: 0.9rem; }
+  .card-ar { font-size: 1rem; }
+  .stat-item { padding: 0.7rem 1rem; }
+  .stat-n { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-es">Diccionario</span>
+    <span class="logo-dot">·</span>
+    <span class="logo-ar">القاموس</span>
+  </div>
+  <div class="header-right">
+    <span class="pua-badge">PUA · Español–عربي</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">قاموس إسباني — عربي</div>
+  <h1>Español &amp; العربية</h1>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar palabra… / ابحث عن كلمة…" autocomplete="off">
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-n" id="totalWords">0</div>
+    <div class="stat-l">كلمات / Palabras</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">4</div>
+    <div class="stat-l">مجالات / Temas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">2</div>
+    <div class="stat-l">لغتان / Idiomas</div>
+  </div>
+</div>
+
+<!-- Category Tabs -->
+<div class="cat-tabs" id="catTabs">
+  <button class="cat-tab active" data-cat="all">
+    <span class="tab-emoji">📖</span> Todos
+    <span class="tab-count" id="count-all">0</span>
+  </button>
+  <button class="cat-tab" data-cat="medicina">
+    <span class="tab-emoji">🏥</span> La Medicina
+    <span class="tab-count" id="count-medicina">0</span>
+  </button>
+  <button class="cat-tab" data-cat="arte">
+    <span class="tab-emoji">🎨</span> El Arte
+    <span class="tab-count" id="count-arte">0</span>
+  </button>
+  <button class="cat-tab" data-cat="deportes">
+    <span class="tab-emoji">⚽</span> Los Deportes
+    <span class="tab-count" id="count-deportes">0</span>
+  </button>
+  <button class="cat-tab" data-cat="politica">
+    <span class="tab-emoji">🏛️</span> La Política
+    <span class="tab-count" id="count-politica">0</span>
+  </button>
+</div>
+
+<!-- Alphabet nav -->
+<nav class="alpha-nav" id="alphNav"></nav>
+
+<!-- Main content -->
+<main id="mainContent"></main>
+<div class="no-results" id="noResults">
+  <div class="no-results-icon">🔍</div>
+  <p>لا توجد نتائج · No hay resultados para "<span id="searchTerm"></span>"</p>
+</div>
+
+<footer>
+  <strong>Diccionario Español–العربية</strong> · Pharos University in Alexandria · جامعة فاروس بالإسكندرية
+</footer>
+
+<script>
+// ─────────────────────────────────────────
+//  WORD DATA
+// ─────────────────────────────────────────
+const WORDS = [
+  // ── MEDICINA ──
+  {es:"Alergia",cat:"medicina",l:"A",ar:"حساسية",e:"🤧"},
+  {es:"Ambulancia",cat:"medicina",l:"A",ar:"سيارة إسعاف",e:"🚑"},
+  {es:"Análisis de sangre",cat:"medicina",l:"A",ar:"تحليل دم",e:"🩸"},
+  {es:"Anatomía",cat:"medicina",l:"A",ar:"علم التشريح",e:"🦴"},
+  {es:"Anestesia",cat:"medicina",l:"A",ar:"تخدير",e:"💉"},
+  {es:"Antibiótico",cat:"medicina",l:"A",ar:"مضاد حيوي",e:"💊"},
+  {es:"Arteria",cat:"medicina",l:"A",ar:"شريان",e:"🫀"},
+  {es:"Bacteria",cat:"medicina",l:"B",ar:"بكتيريا",e:"🦠"},
+  {es:"Biopsia",cat:"medicina",l:"B",ar:"خزعة",e:"🔬"},
+  {es:"Boca",cat:"medicina",l:"B",ar:"فم",e:"👄"},
+  {es:"Brazo",cat:"medicina",l:"B",ar:"ذراع",e:"💪"},
+  {es:"Cabeza",cat:"medicina",l:"C",ar:"رأس",e:"🧠"},
+  {es:"Cáncer",cat:"medicina",l:"C",ar:"سرطان",e:"🎗️"},
+  {es:"Cardiología",cat:"medicina",l:"C",ar:"علم القلب",e:"🫀"},
+  {es:"Cerebro",cat:"medicina",l:"C",ar:"دماغ",e:"🧠"},
+  {es:"Ciencia",cat:"medicina",l:"C",ar:"علم",e:"🔭"},
+  {es:"Ciencias de la salud",cat:"medicina",l:"C",ar:"علوم الصحة",e:"🏥"},
+  {es:"Cirugía",cat:"medicina",l:"C",ar:"جراحة",e:"🏥"},
+  {es:"Columna vertebral",cat:"medicina",l:"C",ar:"العمود الفقري",e:"🦴"},
+  {es:"Corazón",cat:"medicina",l:"C",ar:"قلب",e:"❤️"},
+  {es:"Crónico",cat:"medicina",l:"C",ar:"مزمن",e:"📋"},
+  {es:"Cuerpo humano",cat:"medicina",l:"C",ar:"جسم الإنسان",e:"🫁"},
+  {es:"Diabetes",cat:"medicina",l:"D",ar:"مرض السكري",e:"🩺"},
+  {es:"Diagnóstico",cat:"medicina",l:"D",ar:"تشخيص",e:"🩺"},
+  {es:"Diente",cat:"medicina",l:"D",ar:"سن",e:"🦷"},
+  {es:"Digestión",cat:"medicina",l:"D",ar:"الهضم",e:"🫁"},
+  {es:"Dolor",cat:"medicina",l:"D",ar:"ألم",e:"😣"},
+  {es:"Efecto secundario",cat:"medicina",l:"E",ar:"عرض جانبي",e:"⚠️"},
+  {es:"Embarazo",cat:"medicina",l:"E",ar:"حمل",e:"🤰"},
+  {es:"Enfermedad",cat:"medicina",l:"E",ar:"مرض",e:"🤒"},
+  {es:"Enfermero/a",cat:"medicina",l:"E",ar:"ممرض / ممرضة",e:"👩‍⚕️"},
+  {es:"Epidemia",cat:"medicina",l:"E",ar:"وباء",e:"🦠"},
+  {es:"Estómago",cat:"medicina",l:"E",ar:"معدة",e:"🫁"},
+  {es:"Examen físico",cat:"medicina",l:"E",ar:"فحص بدني",e:"🩺"},
+  {es:"Farmacia",cat:"medicina",l:"F",ar:"صيدلية",e:"💊"},
+  {es:"Fiebre",cat:"medicina",l:"F",ar:"حمى",e:"🤒"},
+  {es:"Fractura",cat:"medicina",l:"F",ar:"كسر",e:"🦴"},
+  {es:"Garganta",cat:"medicina",l:"G",ar:"حلق",e:"😮"},
+  {es:"Gastroenterología",cat:"medicina",l:"G",ar:"طب الجهاز الهضمي",e:"🔬"},
+  {es:"Genética",cat:"medicina",l:"G",ar:"علم الوراثة",e:"🧬"},
+  {es:"Gripe",cat:"medicina",l:"G",ar:"إنفلونزا",e:"🤧"},
+  {es:"Hemoglobina",cat:"medicina",l:"H",ar:"هيموجلوبين",e:"🩸"},
+  {es:"Herida",cat:"medicina",l:"H",ar:"جرح",e:"🩹"},
+  {es:"Hígado",cat:"medicina",l:"H",ar:"كبد",e:"🫀"},
+  {es:"Higiene",cat:"medicina",l:"H",ar:"النظافة",e:"🧼"},
+  {es:"Hospital",cat:"medicina",l:"H",ar:"مستشفى",e:"🏥"},
+  {es:"Hueso",cat:"medicina",l:"H",ar:"عظمة",e:"🦴"},
+  {es:"Infección",cat:"medicina",l:"I",ar:"عدوى",e:"🦠"},
+  {es:"Inflamación",cat:"medicina",l:"I",ar:"التهاب",e:"🔴"},
+  {es:"Inyección",cat:"medicina",l:"I",ar:"حقنة",e:"💉"},
+  {es:"Inmunidad",cat:"medicina",l:"I",ar:"مناعة",e:"🛡️"},
+  {es:"Jarabe",cat:"medicina",l:"J",ar:"شراب دواء",e:"🍶"},
+  {es:"Laboratorio",cat:"medicina",l:"L",ar:"مختبر",e:"🔬"},
+  {es:"Lesión",cat:"medicina",l:"L",ar:"إصابة",e:"🩹"},
+  {es:"Mantenimiento",cat:"medicina",l:"M",ar:"الحفاظ على الصحة",e:"🌿"},
+  {es:"Medicina",cat:"medicina",l:"M",ar:"الطب",e:"⚕️"},
+  {es:"Médico",cat:"medicina",l:"M",ar:"طبيب",e:"👨‍⚕️"},
+  {es:"Médula ósea",cat:"medicina",l:"M",ar:"نخاع العظام",e:"🦴"},
+  {es:"Minerales",cat:"medicina",l:"M",ar:"معادن",e:"💊"},
+  {es:"Muerte",cat:"medicina",l:"M",ar:"الموت",e:"💀"},
+  {es:"Músculo",cat:"medicina",l:"M",ar:"عضلة",e:"💪"},
+  {es:"Nervio",cat:"medicina",l:"N",ar:"عصب",e:"⚡"},
+  {es:"Nutrición",cat:"medicina",l:"N",ar:"تغذية",e:"🥗"},
+  {es:"Oído",cat:"medicina",l:"O",ar:"أذن",e:"👂"},
+  {es:"Ojo",cat:"medicina",l:"O",ar:"عين",e:"👁️"},
+  {es:"Operación",cat:"medicina",l:"O",ar:"عملية جراحية",e:"🏥"},
+  {es:"Órgano",cat:"medicina",l:"O",ar:"عضو",e:"🫀"},
+  {es:"Paciente",cat:"medicina",l:"P",ar:"مريض",e:"🛏️"},
+  {es:"Pastilla",cat:"medicina",l:"P",ar:"حبة دواء",e:"💊"},
+  {es:"Patología",cat:"medicina",l:"P",ar:"علم الأمراض",e:"🔬"},
+  {es:"Piel",cat:"medicina",l:"P",ar:"جلد",e:"🖐️"},
+  {es:"Presión arterial",cat:"medicina",l:"P",ar:"ضغط الدم",e:"🩺"},
+  {es:"Prevención",cat:"medicina",l:"P",ar:"وقاية",e:"🛡️"},
+  {es:"Pulmones",cat:"medicina",l:"P",ar:"رئتان",e:"🫁"},
+  {es:"Quimioterapia",cat:"medicina",l:"Q",ar:"علاج كيميائي",e:"💊"},
+  {es:"Quirófano",cat:"medicina",l:"Q",ar:"غرفة العمليات",e:"🏥"},
+  {es:"Radiografía",cat:"medicina",l:"R",ar:"أشعة سينية",e:"🩻"},
+  {es:"Receta médica",cat:"medicina",l:"R",ar:"روشتة",e:"📋"},
+  {es:"Recuperación",cat:"medicina",l:"R",ar:"تعافي",e:"🌱"},
+  {es:"Respiración",cat:"medicina",l:"R",ar:"تنفس",e:"🌬️"},
+  {es:"Riñón",cat:"medicina",l:"R",ar:"كلية",e:"🫘"},
+  {es:"Salud",cat:"medicina",l:"S",ar:"صحة",e:"💚"},
+  {es:"Sangre",cat:"medicina",l:"S",ar:"دم",e:"🩸"},
+  {es:"Síntoma",cat:"medicina",l:"S",ar:"عرض",e:"📋"},
+  {es:"Sistema inmunológico",cat:"medicina",l:"S",ar:"جهاز المناعة",e:"🛡️"},
+  {es:"Sustancia",cat:"medicina",l:"S",ar:"مادة",e:"⚗️"},
+  {es:"Técnico",cat:"medicina",l:"T",ar:"تقني",e:"🔧"},
+  {es:"Temperatura",cat:"medicina",l:"T",ar:"درجة الحرارة",e:"🌡️"},
+  {es:"Terapia",cat:"medicina",l:"T",ar:"علاج",e:"🌿"},
+  {es:"Termómetro",cat:"medicina",l:"T",ar:"ميزان حرارة",e:"🌡️"},
+  {es:"Tratamiento",cat:"medicina",l:"T",ar:"علاج",e:"💊"},
+  {es:"Urgencias",cat:"medicina",l:"U",ar:"الطوارئ",e:"🚨"},
+  {es:"Vacuna",cat:"medicina",l:"V",ar:"لقاح",e:"💉"},
+  {es:"Vida",cat:"medicina",l:"V",ar:"حياة",e:"🌱"},
+
+  // ── ARTE ──
+  {es:"Alrededores",cat:"arte",l:"A",ar:"المناطق المحيطة",e:"🗺️"},
+  {es:"Antigüedad",cat:"arte",l:"A",ar:"العصور القديمة",e:"🏺"},
+  {es:"Arqueología",cat:"arte",l:"A",ar:"علم الآثار",e:"⛏️"},
+  {es:"Arquitectura",cat:"arte",l:"A",ar:"هندسة معمارية",e:"🏛️"},
+  {es:"Arte islámico",cat:"arte",l:"A",ar:"الفن الإسلامي",e:"🕌"},
+  {es:"Bajo Egipto",cat:"arte",l:"B",ar:"الوجه البحري",e:"🗺️"},
+  {es:"Buscadores",cat:"arte",l:"B",ar:"باحثون",e:"🔍"},
+  {es:"Capital",cat:"arte",l:"C",ar:"عاصمة",e:"🏙️"},
+  {es:"Centro educativo",cat:"arte",l:"C",ar:"مركز تعليمي",e:"🏫"},
+  {es:"Civilización",cat:"arte",l:"C",ar:"حضارة",e:"🏛️"},
+  {es:"Colección",cat:"arte",l:"C",ar:"مجموعة",e:"🖼️"},
+  {es:"Cultura",cat:"arte",l:"C",ar:"ثقافة",e:"🎭"},
+  {es:"Dinastía",cat:"arte",l:"D",ar:"أسرة حاكمة",e:"👑"},
+  {es:"Diseño",cat:"arte",l:"D",ar:"تصميم",e:"✏️"},
+  {es:"Egiptología",cat:"arte",l:"E",ar:"علم المصريات",e:"🇪🇬"},
+  {es:"Enfoque integral",cat:"arte",l:"E",ar:"نظرة شاملة",e:"🔭"},
+  {es:"Época",cat:"arte",l:"E",ar:"عصر",e:"⏳"},
+  {es:"Escultura",cat:"arte",l:"E",ar:"نحت",e:"🗿"},
+  {es:"Esplendor",cat:"arte",l:"E",ar:"بهاء",e:"✨"},
+  {es:"Estatua",cat:"arte",l:"E",ar:"تمثال",e:"🗽"},
+  {es:"Exhibición",cat:"arte",l:"E",ar:"معرض",e:"🖼️"},
+  {es:"Extranjeros",cat:"arte",l:"E",ar:"أجانب",e:"🌍"},
+  {es:"Faraón",cat:"arte",l:"F",ar:"فرعون",e:"𓂀"},
+  {es:"Fustat",cat:"arte",l:"F",ar:"الفسطاط",e:"🕌"},
+  {es:"Galería",cat:"arte",l:"G",ar:"رواق فني",e:"🖼️"},
+  {es:"Grandeza",cat:"arte",l:"G",ar:"عظمة",e:"👑"},
+  {es:"Herencia",cat:"arte",l:"H",ar:"تراث",e:"🏺"},
+  {es:"Historia",cat:"arte",l:"H",ar:"تاريخ",e:"📜"},
+  {es:"Iconografía",cat:"arte",l:"I",ar:"علم الأيقونات",e:"🖼️"},
+  {es:"Importante",cat:"arte",l:"I",ar:"هام",e:"⭐"},
+  {es:"Investigación",cat:"arte",l:"I",ar:"بحث",e:"🔬"},
+  {es:"Jeroglíficos",cat:"arte",l:"J",ar:"هيروغليفية",e:"𓂀"},
+  {es:"Joyas",cat:"arte",l:"J",ar:"مجوهرات",e:"💎"},
+  {es:"Legado",cat:"arte",l:"L",ar:"موروث",e:"🏺"},
+  {es:"Manuscrito",cat:"arte",l:"M",ar:"مخطوطة",e:"📜"},
+  {es:"Medievo",cat:"arte",l:"M",ar:"العصور الوسطى",e:"⚔️"},
+  {es:"Mesopotamia",cat:"arte",l:"M",ar:"بلاد الرافدين",e:"🏺"},
+  {es:"Mito",cat:"arte",l:"M",ar:"أسطورة",e:"🌟"},
+  {es:"Momia",cat:"arte",l:"M",ar:"مومياء",e:"⚰️"},
+  {es:"Monumento",cat:"arte",l:"M",ar:"أثر",e:"🏛️"},
+  {es:"Mosaico",cat:"arte",l:"M",ar:"فسيفساء",e:"🎨"},
+  {es:"Muestra",cat:"arte",l:"M",ar:"عرض",e:"🖼️"},
+  {es:"Mundo árabe",cat:"arte",l:"M",ar:"العالم العربي",e:"🌍"},
+  {es:"Museo Nacional",cat:"arte",l:"M",ar:"المتحف القومي",e:"🏛️"},
+  {es:"Nacional",cat:"arte",l:"N",ar:"قومي",e:"🇪🇬"},
+  {es:"Nilo",cat:"arte",l:"N",ar:"النيل",e:"🌊"},
+  {es:"Obra de arte",cat:"arte",l:"O",ar:"عمل فني",e:"🖼️"},
+  {es:"Obelisco",cat:"arte",l:"O",ar:"مسلة",e:"🗿"},
+  {es:"Óleo",cat:"arte",l:"O",ar:"رسم زيتي",e:"🎨"},
+  {es:"Orientalismo",cat:"arte",l:"O",ar:"استشراق",e:"🌙"},
+  {es:"Orfebrería",cat:"arte",l:"O",ar:"صياغة الذهب",e:"💛"},
+  {es:"Paisaje",cat:"arte",l:"P",ar:"منظر طبيعي",e:"🏞️"},
+  {es:"Palacio",cat:"arte",l:"P",ar:"قصر",e:"🏰"},
+  {es:"Patrimonio",cat:"arte",l:"P",ar:"تراث",e:"🏺"},
+  {es:"Pectoral",cat:"arte",l:"P",ar:"صدرية",e:"📿"},
+  {es:"Período",cat:"arte",l:"P",ar:"فترة",e:"📅"},
+  {es:"Piezas únicas",cat:"arte",l:"P",ar:"قطع مميزة",e:"💎"},
+  {es:"Pintura",cat:"arte",l:"P",ar:"لوحة",e:"🎨"},
+  {es:"Pirámide",cat:"arte",l:"P",ar:"هرم",e:"🔺"},
+  {es:"Prehistoria",cat:"arte",l:"P",ar:"ما قبل التاريخ",e:"🦕"},
+  {es:"Preservación",cat:"arte",l:"P",ar:"الحفاظ على الآثار",e:"🛡️"},
+  {es:"Puerta",cat:"arte",l:"P",ar:"باب",e:"🚪"},
+  {es:"Relieve",cat:"arte",l:"R",ar:"نقش بارز",e:"🗿"},
+  {es:"Religioso",cat:"arte",l:"R",ar:"ديني",e:"🕌"},
+  {es:"Renacimiento",cat:"arte",l:"R",ar:"نهضة",e:"🌅"},
+  {es:"Restauración",cat:"arte",l:"R",ar:"ترميم",e:"🔧"},
+  {es:"Ritual",cat:"arte",l:"R",ar:"طقس",e:"🕯️"},
+  {es:"Sarcófago",cat:"arte",l:"S",ar:"تابوت",e:"⚰️"},
+  {es:"Siglo",cat:"arte",l:"S",ar:"قرن",e:"📅"},
+  {es:"Simbolismo",cat:"arte",l:"S",ar:"رمزية",e:"🔮"},
+  {es:"Sitios históricos",cat:"arte",l:"S",ar:"مواقع تاريخية",e:"🏛️"},
+  {es:"Técnica",cat:"arte",l:"T",ar:"تقنية",e:"🔧"},
+  {es:"Templo",cat:"arte",l:"T",ar:"معبد",e:"⛩️"},
+  {es:"Tesoro",cat:"arte",l:"T",ar:"كنز",e:"💰"},
+  {es:"Turismo",cat:"arte",l:"T",ar:"سياحة",e:"✈️"},
+  {es:"Único",cat:"arte",l:"U",ar:"فريد",e:"⭐"},
+  {es:"Valle",cat:"arte",l:"V",ar:"وادي",e:"🏞️"},
+  {es:"Vasija",cat:"arte",l:"V",ar:"إناء فخاري",e:"🏺"},
+  {es:"Vestigio",cat:"arte",l:"V",ar:"أثر",e:"🗿"},
+  {es:"Visitantes",cat:"arte",l:"V",ar:"زوار",e:"👥"},
+  {es:"Vitrina",cat:"arte",l:"V",ar:"واجهة عرض",e:"🖼️"},
+  {es:"Yacimiento",cat:"arte",l:"Y",ar:"موقع تنقيب",e:"⛏️"},
+  {es:"Zodíaco",cat:"arte",l:"Z",ar:"الأبراج",e:"♈"},
+
+  // ── DEPORTES ──
+  {es:"Afición",cat:"deportes",l:"A",ar:"مشجعون",e:"🙌"},
+  {es:"Árbitro",cat:"deportes",l:"A",ar:"حكم",e:"🟨"},
+  {es:"Área de penalti",cat:"deportes",l:"A",ar:"منطقة الجزاء",e:"⚽"},
+  {es:"Balón",cat:"deportes",l:"B",ar:"كرة",e:"⚽"},
+  {es:"Banquillo",cat:"deportes",l:"B",ar:"دكة البدلاء",e:"🪑"},
+  {es:"Bota de oro",cat:"deportes",l:"B",ar:"الحذاء الذهبي",e:"👟"},
+  {es:"Campeonato",cat:"deportes",l:"C",ar:"بطولة",e:"🏆"},
+  {es:"Campo",cat:"deportes",l:"C",ar:"ملعب",e:"🏟️"},
+  {es:"Capitán",cat:"deportes",l:"C",ar:"قائد",e:"🎖️"},
+  {es:"Clasificación",cat:"deportes",l:"C",ar:"ترتيب",e:"📊"},
+  {es:"Clubes",cat:"deportes",l:"C",ar:"أندية",e:"🏅"},
+  {es:"Competiciones",cat:"deportes",l:"C",ar:"منافسات",e:"🥊"},
+  {es:"Copa del Rey",cat:"deportes",l:"C",ar:"كأس الملك",e:"🏆"},
+  {es:"Delantero",cat:"deportes",l:"D",ar:"مهاجم",e:"⚡"},
+  {es:"Deporte",cat:"deportes",l:"D",ar:"رياضة",e:"🏅"},
+  {es:"Derbi",cat:"deportes",l:"D",ar:"ديربي",e:"🔥"},
+  {es:"Desarrollo",cat:"deportes",l:"D",ar:"تطوير",e:"📈"},
+  {es:"Descenso",cat:"deportes",l:"D",ar:"هبوط",e:"⬇️"},
+  {es:"Duración",cat:"deportes",l:"D",ar:"مدة",e:"⏱️"},
+  {es:"Empate",cat:"deportes",l:"E",ar:"تعادل",e:"🤝"},
+  {es:"Entrenador",cat:"deportes",l:"E",ar:"مدرب",e:"📋"},
+  {es:"Entrenamiento",cat:"deportes",l:"E",ar:"تدريب",e:"🏋️"},
+  {es:"Equipo",cat:"deportes",l:"E",ar:"فريق",e:"👥"},
+  {es:"España",cat:"deportes",l:"E",ar:"إسبانيا",e:"🇪🇸"},
+  {es:"Estadio",cat:"deportes",l:"E",ar:"ستاد",e:"🏟️"},
+  {es:"Estrategia",cat:"deportes",l:"E",ar:"استراتيجية",e:"♟️"},
+  {es:"Falta",cat:"deportes",l:"F",ar:"خطأ",e:"🟨"},
+  {es:"Federación",cat:"deportes",l:"F",ar:"اتحاد",e:"🏅"},
+  {es:"Fichaje",cat:"deportes",l:"F",ar:"صفقة",e:"✍️"},
+  {es:"Final",cat:"deportes",l:"F",ar:"نهائي",e:"🏆"},
+  {es:"Fútbol",cat:"deportes",l:"F",ar:"كرة القدم",e:"⚽"},
+  {es:"Ganar",cat:"deportes",l:"G",ar:"يفوز",e:"🥇"},
+  {es:"Goleador",cat:"deportes",l:"G",ar:"هداف",e:"⚽"},
+  {es:"Guardameta",cat:"deportes",l:"G",ar:"حارس مرمى",e:"🧤"},
+  {es:"Juego",cat:"deportes",l:"J",ar:"لعب",e:"🎮"},
+  {es:"Jugadores",cat:"deportes",l:"J",ar:"لاعبون",e:"👨‍⚽"},
+  {es:"La Liga",cat:"deportes",l:"L",ar:"الدوري الإسباني",e:"🇪🇸"},
+  {es:"Lesión",cat:"deportes",l:"L",ar:"إصابة",e:"🩹"},
+  {es:"Libre directo",cat:"deportes",l:"L",ar:"ضربة حرة",e:"⚽"},
+  {es:"Marcador",cat:"deportes",l:"M",ar:"النتيجة",e:"📊"},
+  {es:"Medio campo",cat:"deportes",l:"M",ar:"خط الوسط",e:"⚽"},
+  {es:"Mundial",cat:"deportes",l:"M",ar:"كأس العالم",e:"🌍"},
+  {es:"Oficial",cat:"deportes",l:"O",ar:"رسمي",e:"📋"},
+  {es:"Ondeo",cat:"deportes",l:"O",ar:"التلويح",e:"🚩"},
+  {es:"Palco",cat:"deportes",l:"P",ar:"مقصورة",e:"🏟️"},
+  {es:"Partido",cat:"deportes",l:"P",ar:"مباراة",e:"⚽"},
+  {es:"Pase",cat:"deportes",l:"P",ar:"تمريرة",e:"🎯"},
+  {es:"Pelota",cat:"deportes",l:"P",ar:"كرة",e:"⚽"},
+  {es:"Penalti",cat:"deportes",l:"P",ar:"ضربة جزاء",e:"⚽"},
+  {es:"Pérdida",cat:"deportes",l:"P",ar:"خسارة",e:"😔"},
+  {es:"Plantilla",cat:"deportes",l:"P",ar:"قائمة الفريق",e:"📋"},
+  {es:"Portería",cat:"deportes",l:"P",ar:"مرمى",e:"🥅"},
+  {es:"Posesión",cat:"deportes",l:"P",ar:"استحواذ",e:"⚽"},
+  {es:"Prórroga",cat:"deportes",l:"P",ar:"وقت إضافي",e:"⏱️"},
+  {es:"Puntuación",cat:"deportes",l:"P",ar:"نقاط",e:"📊"},
+  {es:"Regate",cat:"deportes",l:"R",ar:"مراوغة",e:"⚡"},
+  {es:"Reglamento",cat:"deportes",l:"R",ar:"قانون",e:"📋"},
+  {es:"Remate",cat:"deportes",l:"R",ar:"تسديدة",e:"💥"},
+  {es:"Resultado",cat:"deportes",l:"R",ar:"نتيجة",e:"📊"},
+  {es:"Sanción",cat:"deportes",l:"S",ar:"عقوبة",e:"🟥"},
+  {es:"Selección",cat:"deportes",l:"S",ar:"منتخب",e:"🌍"},
+  {es:"Silbato",cat:"deportes",l:"S",ar:"صافرة",e:"🎵"},
+  {es:"Suplente",cat:"deportes",l:"S",ar:"بديل",e:"🔄"},
+  {es:"Tarjeta amarilla",cat:"deportes",l:"T",ar:"بطاقة صفراء",e:"🟨"},
+  {es:"Tarjeta roja",cat:"deportes",l:"T",ar:"بطاقة حمراء",e:"🟥"},
+  {es:"Temporada",cat:"deportes",l:"T",ar:"موسم",e:"📅"},
+  {es:"Título",cat:"deportes",l:"T",ar:"لقب",e:"🏆"},
+  {es:"Torneo",cat:"deportes",l:"T",ar:"بطولة",e:"🏆"},
+  {es:"Traspaso",cat:"deportes",l:"T",ar:"انتقال",e:"✈️"},
+  {es:"Trofeo",cat:"deportes",l:"T",ar:"كأس",e:"🏆"},
+  {es:"Uniforme",cat:"deportes",l:"U",ar:"زي رياضي",e:"👕"},
+  {es:"Victoria",cat:"deportes",l:"V",ar:"فوز",e:"🎉"},
+  {es:"Zaga",cat:"deportes",l:"Z",ar:"خط الدفاع",e:"🛡️"},
+
+  // ── POLÍTICA ──
+  {es:"Acuerdo",cat:"politica",l:"A",ar:"اتفاقية",e:"🤝"},
+  {es:"Aliados",cat:"politica",l:"A",ar:"حلفاء",e:"🤝"},
+  {es:"Ataque sorpresa",cat:"politica",l:"A",ar:"هجوم مفاجئ",e:"⚡"},
+  {es:"Baja",cat:"politica",l:"B",ar:"خسائر",e:"📉"},
+  {es:"Canal de Suez",cat:"politica",l:"C",ar:"قناة السويس",e:"🚢"},
+  {es:"Cese al fuego",cat:"politica",l:"C",ar:"وقف إطلاق النار",e:"🕊️"},
+  {es:"Ciudad",cat:"politica",l:"C",ar:"مدينة",e:"🏙️"},
+  {es:"Conflicto",cat:"politica",l:"C",ar:"صراع",e:"⚔️"},
+  {es:"Consejo de Seguridad",cat:"politica",l:"C",ar:"مجلس الأمن",e:"🏛️"},
+  {es:"Control",cat:"politica",l:"C",ar:"سيطرة",e:"✊"},
+  {es:"Cuartel",cat:"politica",l:"C",ar:"معسكر",e:"🏕️"},
+  {es:"Defensa",cat:"politica",l:"D",ar:"دفاع",e:"🛡️"},
+  {es:"Demoler",cat:"politica",l:"D",ar:"يدمر",e:"💥"},
+  {es:"Despliegue",cat:"politica",l:"D",ar:"انتشار",e:"🗺️"},
+  {es:"Destruir",cat:"politica",l:"D",ar:"تدمير",e:"💥"},
+  {es:"Diplomacia",cat:"politica",l:"D",ar:"دبلوماسية",e:"🕊️"},
+  {es:"Económico",cat:"politica",l:"E",ar:"اقتصادي",e:"💰"},
+  {es:"Ejército",cat:"politica",l:"E",ar:"جيش",e:"🪖"},
+  {es:"Enemigo",cat:"politica",l:"E",ar:"عدو",e:"⚔️"},
+  {es:"Estado",cat:"politica",l:"E",ar:"دولة",e:"🏛️"},
+  {es:"Estrategia",cat:"politica",l:"E",ar:"استراتيجية",e:"♟️"},
+  {es:"Frontera",cat:"politica",l:"F",ar:"حدود",e:"🗺️"},
+  {es:"Fuerzas aéreas",cat:"politica",l:"F",ar:"قوات جوية",e:"✈️"},
+  {es:"Fuerzas armadas",cat:"politica",l:"F",ar:"قوات مسلحة",e:"🪖"},
+  {es:"Golan",cat:"politica",l:"G",ar:"الجولان",e:"🗺️"},
+  {es:"Guerra",cat:"politica",l:"G",ar:"حرب",e:"⚔️"},
+  {es:"Héroe",cat:"politica",l:"H",ar:"بطل",e:"🦸"},
+  {es:"Historia",cat:"politica",l:"H",ar:"تاريخ",e:"📜"},
+  {es:"Invasión",cat:"politica",l:"I",ar:"غزو",e:"⚔️"},
+  {es:"Israel",cat:"politica",l:"I",ar:"إسرائيل",e:"🌍"},
+  {es:"Judío",cat:"politica",l:"J",ar:"يهودي",e:"✡️"},
+  {es:"Línea Bar Lev",cat:"politica",l:"L",ar:"خط بارليف",e:"🗺️"},
+  {es:"Línea defensiva",cat:"politica",l:"L",ar:"خطوط دفاع",e:"🛡️"},
+  {es:"Militar",cat:"politica",l:"M",ar:"عسكري",e:"🪖"},
+  {es:"Misión",cat:"politica",l:"M",ar:"مهمة",e:"🎯"},
+  {es:"Munición",cat:"politica",l:"M",ar:"ذخيرة",e:"💣"},
+  {es:"Nación",cat:"politica",l:"N",ar:"أمة",e:"🌍"},
+  {es:"Negociación",cat:"politica",l:"N",ar:"تفاوض",e:"🤝"},
+  {es:"Ocupación",cat:"politica",l:"O",ar:"احتلال",e:"⚔️"},
+  {es:"Pactar",cat:"politica",l:"P",ar:"يتعاهد",e:"✍️"},
+  {es:"Paz",cat:"politica",l:"P",ar:"سلام",e:"🕊️"},
+  {es:"Península",cat:"politica",l:"P",ar:"شبه جزيرة",e:"🗺️"},
+  {es:"Petróleo",cat:"politica",l:"P",ar:"نفط",e:"🛢️"},
+  {es:"Plan",cat:"politica",l:"P",ar:"خطة",e:"📋"},
+  {es:"Poder",cat:"politica",l:"P",ar:"سلطة",e:"⚖️"},
+  {es:"Política",cat:"politica",l:"P",ar:"سياسة",e:"🏛️"},
+  {es:"Presidente",cat:"politica",l:"P",ar:"رئيس",e:"👔"},
+  {es:"Pueblo",cat:"politica",l:"P",ar:"شعب",e:"👥"},
+  {es:"Régimen",cat:"politica",l:"R",ar:"نظام",e:"🏛️"},
+  {es:"Región",cat:"politica",l:"R",ar:"منطقة",e:"🗺️"},
+  {es:"Relación",cat:"politica",l:"R",ar:"علاقة",e:"🤝"},
+  {es:"Resistencia",cat:"politica",l:"R",ar:"مقاومة",e:"✊"},
+  {es:"Retirada",cat:"politica",l:"R",ar:"انسحاب",e:"🚶"},
+  {es:"Revolución",cat:"politica",l:"R",ar:"ثورة",e:"✊"},
+  {es:"Sagrado",cat:"politica",l:"S",ar:"مقدس",e:"🕌"},
+  {es:"Sinaí",cat:"politica",l:"S",ar:"سيناء",e:"🏜️"},
+  {es:"Siria",cat:"politica",l:"S",ar:"سوريا",e:"🌍"},
+  {es:"Soberanía",cat:"politica",l:"S",ar:"سيادة",e:"👑"},
+  {es:"Soldado",cat:"politica",l:"S",ar:"جندي",e:"🪖"},
+  {es:"Solidaridad",cat:"politica",l:"S",ar:"تضامن",e:"🤝"},
+  {es:"Tanque",cat:"politica",l:"T",ar:"دبابة",e:"🪖"},
+  {es:"Territorio",cat:"politica",l:"T",ar:"إقليم",e:"🗺️"},
+  {es:"Tratado",cat:"politica",l:"T",ar:"معاهدة",e:"📜"},
+  {es:"Tregua",cat:"politica",l:"T",ar:"هدنة",e:"🕊️"},
+  {es:"Unidad",cat:"politica",l:"U",ar:"وحدة",e:"🤝"},
+  {es:"Victoria",cat:"politica",l:"V",ar:"نصر",e:"🎖️"},
+];
+
+// ─────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────
+let activeTab = 'all';
+let searchQ   = '';
+
+// ─────────────────────────────────────────
+//  COUNTS
+// ─────────────────────────────────────────
+const cats = ['medicina','arte','deportes','politica'];
+cats.forEach(c => {
+  document.getElementById('count-' + c).textContent = WORDS.filter(w => w.cat === c).length;
+});
+document.getElementById('count-all').textContent = WORDS.length;
+document.getElementById('totalWords').textContent = WORDS.length;
+
+// ─────────────────────────────────────────
+//  CATEGORY TABS
+// ─────────────────────────────────────────
+document.getElementById('catTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-tab');
+  if (!btn) return;
+  activeTab = btn.dataset.cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+// ─────────────────────────────────────────
+//  SEARCH
+// ─────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQ = this.value.trim().toLowerCase();
+  render();
+});
+
+// ─────────────────────────────────────────
+//  ALPHA NAV
+// ─────────────────────────────────────────
+function buildAlphNav(activeLetters) {
+  const nav = document.getElementById('alphNav');
+  nav.innerHTML = '';
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l => {
+    const btn = document.createElement('button');
+    const has = activeLetters.has(l);
+    btn.className = 'alpha-btn' + (has ? ' active-letter' : '');
+    btn.textContent = l;
+    if (has) btn.onclick = () => {
+      document.getElementById('sec-' + l)?.scrollIntoView({ behavior: 'smooth' });
+    };
+    nav.appendChild(btn);
+  });
+}
+
+// ─────────────────────────────────────────
+//  CAT COLOR HELPER
+// ─────────────────────────────────────────
+const catColors = {
+  medicina: '#C0392B', arte: '#7D5A2E',
+  deportes: '#1A6B3C', politica: '#1E3A5F'
+};
+
+// ─────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────
+function render() {
+  const main = document.getElementById('mainContent');
+  const noRes = document.getElementById('noResults');
+
+  // filter
+  let filtered = WORDS.filter(w => {
+    const matchCat = activeTab === 'all' || w.cat === activeTab;
+    const matchQ   = !searchQ ||
+      w.es.toLowerCase().includes(searchQ) ||
+      w.ar.includes(searchQ);
+    return matchCat && matchQ;
+  });
+
+  // update total count
+  document.getElementById('totalWords').textContent = filtered.length;
+
+  if (!filtered.length) {
+    main.innerHTML = '';
+    noRes.style.display = 'block';
+    document.getElementById('searchTerm').textContent = searchQ;
+    buildAlphNav(new Set());
+    return;
+  }
+  noRes.style.display = 'none';
+
+  // group by letter
+  const grouped = {};
+  filtered.forEach(w => {
+    (grouped[w.l] = grouped[w.l] || []).push(w);
+  });
+
+  const activeLetters = new Set(Object.keys(grouped));
+  buildAlphNav(activeLetters);
+
+  main.innerHTML = '';
+
+  Object.keys(grouped).sort().forEach(letter => {
+    const sec = document.createElement('div');
+    sec.className = 'letter-section';
+    sec.id = 'sec-' + letter;
+
+    const header = document.createElement('div');
+    header.className = 'letter-header';
+
+    // pick color from first word in group
+    const color = catColors[grouped[letter][0].cat] || '#333';
+
+    header.innerHTML = `
+      <div class="letter-badge" style="background:${color}">${letter}</div>
+      <div class="letter-divider"></div>
+      <div class="letter-word-count">${grouped[letter].length} palabra${grouped[letter].length > 1 ? 's' : ''}</div>
+    `;
+    sec.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'word-grid';
+
+    grouped[letter].forEach((w, i) => {
+      const card = document.createElement('div');
+      card.className = 'word-card';
+      card.style.animationDelay = Math.min(i * 0.045, 0.5) + 's';
+      card.innerHTML = `
+        <div class="card-icon-wrap ${w.cat}">
+          <div class="card-cat-dot ${w.cat}"></div>
+          <span>${w.e}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-es">${w.es}</div>
+          <div class="card-ar">${w.ar}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    sec.appendChild(grid);
+    main.appendChild(sec);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
